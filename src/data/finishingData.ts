@@ -79,7 +79,15 @@ export interface CrewJob {
   formulas: FormulaEntry[];
 }
 
+export const BRAND_LOGO_URL = '/assets/aistudio/FB_IMG_1796665232196_99dbe79f.jpg';
+
 export const HERO_IMAGE = '/src/assets/images/hero_finishing_kitchen_1796657288004.jpg';
+
+export const SHOP_CONTACT = {
+  phoneDisplay: '(312) 555-0198',
+  phoneHref: 'tel:+13125550198',
+  hours: 'Mon–Sat · 7:00 AM – 6:00 PM',
+};
 
 export const SERVICES: ServiceItem[] = [
   {

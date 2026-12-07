@@ -4,10 +4,11 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Loader2,
+  Phone,
   Upload,
   X,
 } from 'lucide-react';
-import { ProjectCategory } from '../data/finishingData';
+import { ProjectCategory, SHOP_CONTACT } from '../data/finishingData';
 
 export interface SubmittedQuotePayload {
   referenceId: string;
@@ -222,34 +223,49 @@ export default function QuoteRequestSection({
   };
 
   return (
-    <section id="quote" className="py-20 sm:py-24 border-t border-[#2C1E16]/10 bg-[#EFEAE1]/55">
+    <section id="quote" className="py-20 sm:py-24 border-t border-[#C9C9C9]/10 bg-[#1A1A1A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Editorial Column */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold text-[#B8860B] tracking-wide">
+            <p className="text-xs font-semibold text-[#C2A984] tracking-wide">
               Request an Estimate
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#2C1E16] mt-2 text-balance">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#ECEAE4] mt-2 text-balance">
               Transparent Shop Pricing, Backed by Surface Inspection
             </h2>
-            <p className="text-base text-[#555D58] mt-4 leading-relaxed">
+            <p className="text-base text-[#B8B4AE] mt-4 leading-relaxed">
               Share your approximate door count or furniture dimensions and optional photos. Every
               quote includes written coating specifications, booth scheduling, and an exact surface
               preparation breakdown—never vague ranges.
             </p>
 
-            <div className="mt-8 pt-6 border-t border-[#2C1E16]/12 space-y-5 text-sm">
+            <div className="mt-8 pt-6 border-t border-[#C9C9C9]/12 space-y-5 text-sm">
               <div>
-                <h3 className="font-serif text-lg text-[#2C1E16]">Response Guarantee</h3>
-                <p className="text-[#555D58] mt-1">
+                <h3 className="font-serif text-lg text-[#ECEAE4]">Speak Directly With Our Shop</h3>
+                <p className="text-[#A3A09A] mt-1">
+                  Have a chipped heirloom, rush touch-up, or cabinet question? Tap below to call our
+                  finishing desk directly.
+                </p>
+                <a
+                  href={SHOP_CONTACT.phoneHref}
+                  className="mt-3 min-h-[44px] px-4 py-2.5 rounded-lg bg-[#A8906C] hover:bg-[#C2A984] text-[#141414] text-sm font-semibold inline-flex items-center gap-2.5 transition-colors whitespace-nowrap"
+                >
+                  <Phone className="w-4 h-4 shrink-0" />
+                  <span className="font-mono tabular-nums">{SHOP_CONTACT.phoneDisplay}</span>
+                </a>
+                <p className="text-xs text-[#A3A09A] mt-2">{SHOP_CONTACT.hours}</p>
+              </div>
+              <div>
+                <h3 className="font-serif text-lg text-[#ECEAE4]">Response Guarantee</h3>
+                <p className="text-[#A3A09A] mt-1">
                   Detailed written estimates returned within one business day, including sample
                   board scheduling for custom stain or color matches.
                 </p>
               </div>
               <div>
-                <h3 className="font-serif text-lg text-[#2C1E16]">Finishing Shop &amp; Service Area</h3>
-                <p className="text-[#555D58] mt-1">
+                <h3 className="font-serif text-lg text-[#ECEAE4]">Finishing Shop &amp; Service Area</h3>
+                <p className="text-[#A3A09A] mt-1">
                   Climate-controlled HVLP spray facility with insured white-glove pickup, door
                   transport racks, and dust-contained on-site finishing crews.
                 </p>
@@ -258,25 +274,25 @@ export default function QuoteRequestSection({
 
             {/* Instant Craftsman Assessment Result Card */}
             {assessment && (
-              <div className="mt-8 bg-[#2C1E16] text-[#F8F5F0] rounded-xl p-6 border border-[#D4A537]/25">
-                <div className="flex items-center justify-between gap-2 text-xs text-[#D4A537] font-medium">
+              <div className="mt-8 bg-[#22211F] text-[#ECEAE4] rounded-xl p-6 border border-[#A8906C]/45">
+                <div className="flex items-center justify-between gap-2 text-xs text-[#C2A984] font-medium">
                   <span>Preliminary Shop Assessment</span>
                   <span className="font-mono tabular-nums">{assessment.estimatedTurnaround}</span>
                 </div>
-                <h3 className="font-serif text-xl text-[#F8F5F0] mt-2">
+                <h3 className="font-serif text-xl text-[#ECEAE4] mt-2">
                   {assessment.recommendedSystem}
                 </h3>
-                <p className="text-xs text-[#EFEAE1]/80 mt-2 leading-relaxed">
+                <p className="text-xs text-[#B8B4AE] mt-2 leading-relaxed">
                   {assessment.craftsmanNote}
                 </p>
-                <div className="mt-4 pt-4 border-t border-[#F8F5F0]/12">
-                  <div className="text-[11px] text-[#D4A537] font-medium">Prep Sequence</div>
-                  <p className="text-xs text-[#EFEAE1]/90 mt-1">{assessment.prepSequence}</p>
+                <div className="mt-4 pt-4 border-t border-[#C9C9C9]/12">
+                  <div className="text-[11px] text-[#C2A984] font-medium">Prep Sequence</div>
+                  <p className="text-xs text-[#DFDDD8] mt-1">{assessment.prepSequence}</p>
                 </div>
-                <ul className="mt-3.5 space-y-1.5 text-xs text-[#EFEAE1]/85">
+                <ul className="mt-3.5 space-y-1.5 text-xs text-[#C9C9C9]">
                   {assessment.keyConsiderations.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="text-[#D4A537]" aria-hidden="true">·</span>
+                      <span className="text-[#C2A984]" aria-hidden="true">·</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -286,47 +302,47 @@ export default function QuoteRequestSection({
           </div>
 
           {/* Right Interactive Form / Confirmation State */}
-          <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#2C1E16]/12 rounded-xl p-6 sm:p-8">
+          <div className="lg:col-span-7 bg-[#22211F] border border-[#C9C9C9]/12 rounded-xl p-6 sm:p-8">
             {submittedQuote ? (
               <div className="py-6">
-                <div className="flex items-center gap-3 text-[#2C1E16]">
-                  <CheckCircle2 className="w-8 h-8 text-[#B8860B] shrink-0" />
+                <div className="flex items-center gap-3 text-[#ECEAE4]">
+                  <CheckCircle2 className="w-8 h-8 text-[#C2A984] shrink-0" />
                   <div>
-                    <p className="text-xs font-mono text-[#555D58]">
+                    <p className="text-xs font-mono text-[#A3A09A]">
                       Estimate Reference · {submittedQuote.referenceId}
                     </p>
-                    <h3 className="font-serif text-2xl text-[#2C1E16]">
+                    <h3 className="font-serif text-2xl text-[#ECEAE4]">
                       Estimate Request Received
                     </h3>
                   </div>
                 </div>
 
-                <p className="text-sm text-[#555D58] mt-4 leading-relaxed">
-                  Thank you, <strong className="text-[#1F2421]">{submittedQuote.name}</strong>. Our
+                <p className="text-sm text-[#B8B4AE] mt-4 leading-relaxed">
+                  Thank you, <strong className="text-[#ECEAE4]">{submittedQuote.name}</strong>. Our
                   lead estimator has logged your {submittedQuote.projectType.toLowerCase()} inquiry
-                  and will reach out via <span className="text-[#1F2421]">{submittedQuote.contact}</span>{' '}
+                  and will reach out via <span className="text-[#ECEAE4]">{submittedQuote.contact}</span>{' '}
                   within one business day.
                 </p>
 
-                <dl className="mt-6 p-5 rounded-lg bg-[#F8F5F0] border border-[#2C1E16]/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <dl className="mt-6 p-5 rounded-lg bg-[#161616] border border-[#C9C9C9]/12 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <dt className="text-[#555D58]">Project Scope</dt>
-                    <dd className="text-[#1F2421] font-medium mt-0.5">{submittedQuote.projectType}</dd>
+                    <dt className="text-[#A3A09A]">Project Scope</dt>
+                    <dd className="text-[#ECEAE4] font-medium mt-0.5">{submittedQuote.projectType}</dd>
                   </div>
                   <div>
-                    <dt className="text-[#555D58]">Doors / Pieces</dt>
-                    <dd className="text-[#1F2421] font-medium font-mono tabular-nums mt-0.5">
+                    <dt className="text-[#A3A09A]">Doors / Pieces</dt>
+                    <dd className="text-[#ECEAE4] font-medium font-mono tabular-nums mt-0.5">
                       {submittedQuote.pieceCount}
                     </dd>
                   </div>
                   <div className="sm:col-span-2">
-                    <dt className="text-[#555D58]">Current Surface Condition</dt>
-                    <dd className="text-[#1F2421] font-medium mt-0.5">{submittedQuote.condition}</dd>
+                    <dt className="text-[#A3A09A]">Current Surface Condition</dt>
+                    <dd className="text-[#ECEAE4] font-medium mt-0.5">{submittedQuote.condition}</dd>
                   </div>
                   {submittedQuote.notes && (
                     <div className="sm:col-span-2">
-                      <dt className="text-[#555D58]">Notes &amp; Finish Preferences</dt>
-                      <dd className="text-[#1F2421] mt-0.5 whitespace-pre-line">{submittedQuote.notes}</dd>
+                      <dt className="text-[#A3A09A]">Notes &amp; Finish Preferences</dt>
+                      <dd className="text-[#ECEAE4] mt-0.5 whitespace-pre-line">{submittedQuote.notes}</dd>
                     </div>
                   )}
                 </dl>
@@ -339,16 +355,16 @@ export default function QuoteRequestSection({
                         onPromoteQuoteToCrew(submittedQuote);
                         setPromotedToCrew(true);
                       }}
-                      className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#2C1E16] hover:bg-[#433025] text-[#F8F5F0] text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+                      className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#A8906C] hover:bg-[#C2A984] text-[#141414] text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap"
                     >
-                      <ClipboardCheck className="w-4 h-4 text-[#D4A537]" />
+                      <ClipboardCheck className="w-4 h-4" />
                       <span>Open in Crew Portal as Active Job</span>
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={handleResetForm}
-                    className="min-h-[44px] px-5 py-2.5 rounded-lg border border-[#2C1E16]/20 hover:bg-[#F8F5F0] text-[#2C1E16] text-sm font-medium transition-colors whitespace-nowrap"
+                    className="min-h-[44px] px-5 py-2.5 rounded-lg border border-[#C9C9C9]/25 hover:border-[#C2A984] text-[#ECEAE4] text-sm font-medium transition-colors whitespace-nowrap"
                   >
                     Submit Another Estimate
                   </button>
@@ -358,7 +374,7 @@ export default function QuoteRequestSection({
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="quote-name" className="block text-xs font-semibold text-[#2C1E16] mb-1.5">
+                    <label htmlFor="quote-name" className="block text-xs font-semibold text-[#DFDDD8] mb-1.5">
                       Full Name *
                     </label>
                     <input
@@ -368,11 +384,11 @@ export default function QuoteRequestSection({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Claire Sullivan"
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F8F5F0] border border-[#2C1E16]/15 text-sm text-[#1F2421] focus:outline-none focus:border-[#B8860B]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#161616] border border-[#C9C9C9]/18 text-sm text-[#ECEAE4] placeholder:text-[#A3A09A]/60 focus:outline-none focus:border-[#A8906C]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="quote-email" className="block text-xs font-semibold text-[#2C1E16] mb-1.5">
+                    <label htmlFor="quote-email" className="block text-xs font-semibold text-[#DFDDD8] mb-1.5">
                       Email Address *
                     </label>
                     <input
@@ -382,14 +398,14 @@ export default function QuoteRequestSection({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="claire@example.com"
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F8F5F0] border border-[#2C1E16]/15 text-sm text-[#1F2421] focus:outline-none focus:border-[#B8860B]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#161616] border border-[#C9C9C9]/18 text-sm text-[#ECEAE4] placeholder:text-[#A3A09A]/60 focus:outline-none focus:border-[#A8906C]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="quote-phone" className="block text-xs font-semibold text-[#2C1E16] mb-1.5">
+                    <label htmlFor="quote-phone" className="block text-xs font-semibold text-[#DFDDD8] mb-1.5">
                       Phone Number
                     </label>
                     <input
@@ -398,18 +414,18 @@ export default function QuoteRequestSection({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="(312) 555-0194"
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F8F5F0] border border-[#2C1E16]/15 text-sm text-[#1F2421] focus:outline-none focus:border-[#B8860B]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#161616] border border-[#C9C9C9]/18 text-sm text-[#ECEAE4] placeholder:text-[#A3A09A]/60 focus:outline-none focus:border-[#A8906C]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="quote-type" className="block text-xs font-semibold text-[#2C1E16] mb-1.5">
+                    <label htmlFor="quote-type" className="block text-xs font-semibold text-[#DFDDD8] mb-1.5">
                       Project Type *
                     </label>
                     <select
                       id="quote-type"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F8F5F0] border border-[#2C1E16]/15 text-sm text-[#1F2421] focus:outline-none focus:border-[#B8860B]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#161616] border border-[#C9C9C9]/18 text-sm text-[#ECEAE4] focus:outline-none focus:border-[#A8906C]"
                     >
                       {PROJECT_TYPES.map((type) => (
                         <option key={type} value={type}>{type}</option>
@@ -420,7 +436,7 @@ export default function QuoteRequestSection({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="quote-count" className="block text-xs font-semibold text-[#2C1E16] mb-1.5">
+                    <label htmlFor="quote-count" className="block text-xs font-semibold text-[#DFDDD8] mb-1.5">
                       Number of Doors / Pieces *
                     </label>
                     <input
@@ -430,18 +446,18 @@ export default function QuoteRequestSection({
                       value={pieceCount}
                       onChange={(e) => setPieceCount(e.target.value)}
                       placeholder="e.g., 32 cabinet doors + island"
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F8F5F0] border border-[#2C1E16]/15 text-sm text-[#1F2421] focus:outline-none focus:border-[#B8860B]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#161616] border border-[#C9C9C9]/18 text-sm text-[#ECEAE4] placeholder:text-[#A3A09A]/60 focus:outline-none focus:border-[#A8906C]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="quote-condition" className="block text-xs font-semibold text-[#2C1E16] mb-1.5">
+                    <label htmlFor="quote-condition" className="block text-xs font-semibold text-[#DFDDD8] mb-1.5">
                       Current Surface Condition *
                     </label>
                     <select
                       id="quote-condition"
                       value={condition}
                       onChange={(e) => setCondition(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F8F5F0] border border-[#2C1E16]/15 text-sm text-[#1F2421] focus:outline-none focus:border-[#B8860B]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#161616] border border-[#C9C9C9]/18 text-sm text-[#ECEAE4] focus:outline-none focus:border-[#A8906C]"
                     >
                       {CONDITION_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -451,7 +467,7 @@ export default function QuoteRequestSection({
                 </div>
 
                 <div>
-                  <label htmlFor="quote-notes" className="block text-xs font-semibold text-[#2C1E16] mb-1.5">
+                  <label htmlFor="quote-notes" className="block text-xs font-semibold text-[#DFDDD8] mb-1.5">
                     Target Color, Wood Species &amp; Timeline Notes
                   </label>
                   <textarea
@@ -459,27 +475,27 @@ export default function QuoteRequestSection({
                     rows={3}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Tell us about existing wood species, desired sheen (matte/satin), or hardware updates..."
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F8F5F0] border border-[#2C1E16]/15 text-sm text-[#1F2421] focus:outline-none focus:border-[#B8860B]"
+                    placeholder="Tell us about existing wood species, desired sheen (matte/satin), chipped corners, or hardware updates..."
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#161616] border border-[#C9C9C9]/18 text-sm text-[#ECEAE4] placeholder:text-[#A3A09A]/60 focus:outline-none focus:border-[#A8906C]"
                   />
                 </div>
 
                 {/* Interactive Photo Upload Dropzone */}
                 <div>
-                  <span className="block text-xs font-semibold text-[#2C1E16] mb-1.5">
+                  <span className="block text-xs font-semibold text-[#DFDDD8] mb-1.5">
                     Attach Project Photo (Optional — used for surface inspection)
                   </span>
                   {photoPreviewUrl ? (
-                    <div className="flex items-center justify-between gap-4 p-3 rounded-lg bg-[#F8F5F0] border border-[#2C1E16]/15">
+                    <div className="flex items-center justify-between gap-4 p-3 rounded-lg bg-[#161616] border border-[#C9C9C9]/18">
                       <div className="flex items-center gap-3 min-w-0">
                         <img
                           src={photoPreviewUrl}
                           alt="Uploaded project preview"
-                          className="w-14 h-14 rounded-md object-cover border border-[#2C1E16]/15 shrink-0"
+                          className="w-14 h-14 rounded-md object-cover border border-[#C9C9C9]/20 shrink-0"
                         />
                         <div className="min-w-0">
-                          <p className="text-xs font-medium text-[#1F2421] truncate">{photoName}</p>
-                          <p className="text-[11px] text-[#555D58] mt-0.5">
+                          <p className="text-xs font-medium text-[#ECEAE4] truncate">{photoName}</p>
+                          <p className="text-[11px] text-[#A3A09A] mt-0.5">
                             Ready for estimator review &amp; surface analysis
                           </p>
                         </div>
@@ -488,7 +504,7 @@ export default function QuoteRequestSection({
                         type="button"
                         onClick={clearPhoto}
                         aria-label="Remove uploaded photo"
-                        className="p-2 text-[#555D58] hover:text-[#991B1B] transition-colors shrink-0"
+                        className="p-2 text-[#A3A09A] hover:text-[#F87171] transition-colors shrink-0"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -512,15 +528,15 @@ export default function QuoteRequestSection({
                       }}
                       className={`p-5 rounded-lg border-2 border-dashed text-center cursor-pointer transition-colors ${
                         isDragging
-                          ? 'border-[#B8860B] bg-[#B8860B]/8'
-                          : 'border-[#2C1E16]/20 bg-[#F8F5F0] hover:border-[#B8860B]/70'
+                          ? 'border-[#C2A984] bg-[#A8906C]/10'
+                          : 'border-[#C9C9C9]/22 bg-[#161616] hover:border-[#A8906C]/70'
                       }`}
                     >
-                      <Upload className="w-5 h-5 text-[#B8860B] mx-auto mb-1.5" />
-                      <p className="text-xs font-medium text-[#2C1E16]">
+                      <Upload className="w-5 h-5 text-[#C2A984] mx-auto mb-1.5" />
+                      <p className="text-xs font-medium text-[#ECEAE4]">
                         Drag and drop a cabinet or furniture photo here, or click to browse
                       </p>
-                      <p className="text-[11px] text-[#555D58] mt-0.5">
+                      <p className="text-[11px] text-[#A3A09A] mt-0.5">
                         JPG, PNG, or WebP up to 8 MB
                       </p>
                       <input
@@ -535,14 +551,14 @@ export default function QuoteRequestSection({
                 </div>
 
                 {formError && (
-                  <div className="p-3.5 rounded-lg bg-[#FEF2F2] border border-[#991B1B]/20 text-xs text-[#991B1B] flex items-start gap-2">
+                  <div className="p-3.5 rounded-lg bg-[#2D1616] border border-[#F87171]/35 text-xs text-[#FCA5A5] flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{formError}</span>
                   </div>
                 )}
 
                 {assessError && (
-                  <div className="p-3.5 rounded-lg bg-[#FEF2F2] border border-[#991B1B]/20 text-xs text-[#991B1B] flex items-start gap-2">
+                  <div className="p-3.5 rounded-lg bg-[#2D1616] border border-[#F87171]/35 text-xs text-[#FCA5A5] flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{assessError}</span>
                   </div>
@@ -551,7 +567,7 @@ export default function QuoteRequestSection({
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <button
                     type="submit"
-                    className="min-h-[46px] px-6 py-3 rounded-lg bg-[#2C1E16] hover:bg-[#433025] text-[#F8F5F0] text-sm font-semibold transition-colors whitespace-nowrap"
+                    className="min-h-[46px] px-6 py-3 rounded-lg bg-[#A8906C] hover:bg-[#C2A984] text-[#141414] text-sm font-semibold transition-colors whitespace-nowrap"
                   >
                     Submit Estimate Request
                   </button>
@@ -559,11 +575,11 @@ export default function QuoteRequestSection({
                     type="button"
                     disabled={assessLoading}
                     onClick={handleRunAssessment}
-                    className="min-h-[46px] px-5 py-3 rounded-lg border border-[#B8860B] text-[#2C1E16] hover:bg-[#B8860B]/10 disabled:opacity-50 text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                    className="min-h-[46px] px-5 py-3 rounded-lg border border-[#C9C9C9]/30 text-[#ECEAE4] hover:border-[#C2A984] hover:text-[#C2A984] disabled:opacity-50 text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                   >
                     {assessLoading ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin text-[#B8860B]" />
+                        <Loader2 className="w-4 h-4 animate-spin text-[#C2A984]" />
                         <span>Analyzing Surface...</span>
                       </>
                     ) : (

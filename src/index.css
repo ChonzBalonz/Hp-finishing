@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-walnut: #2C1E16;
-  --color-walnut-deep: #1E140F;
-  --color-walnut-mid: #433025;
-  --color-linen: #F8F5F0;
-  --color-linen-warm: #EFEAE1;
-  --color-brass: #B8860B;
-  --color-brass-hover: #966D08;
-  --color-brass-light: #D4A537;
-  --color-slate-ink: #1F2421;
-  --color-slate-muted: #555D58;
+  --color-obsidian: #1A1A1A;
+  --color-obsidian-deep: #121212;
+  --color-obsidian-card: #232220;
+  --color-obsidian-elevated: #2B2A27;
+  --color-bronze: #7D694D;
+  --color-bronze-light: #A8906C;
+  --color-bronze-bright: #C2A984;
+  --color-silver: #C9C9C9;
+  --color-silver-bright: #ECEAE4;
+  --color-silver-muted: #A3A09A;
 
   --font-serif: "Playfair Display", Georgia, Cambria, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -20,12 +20,14 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #F8F5F0;
-    color: #1F2421;
+    background-color: #1A1A1A;
+    color: #ECEAE4;
+    color-scheme: dark;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-serif);
+    letter-spacing: 0.01em;
   }
 }
 
@@ -37,7 +39,7 @@
   text-wrap: balance;
 }
 
-/* Custom subtle range slider for 3D exploded view & before/after comparisons */
+/* Custom subtle range slider matched to antique bronze & brushed silver */
 input[type="range"].craft-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -48,7 +50,7 @@ input[type="range"].craft-slider {
 input[type="range"].craft-slider::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 2px;
-  background: rgba(184, 134, 11, 0.35);
+  background: rgba(168, 144, 108, 0.35);
 }
 
 input[type="range"].craft-slider::-webkit-slider-thumb {
@@ -57,8 +59,8 @@ input[type="range"].craft-slider::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #D4A537;
-  border: 2px solid #2C1E16;
+  background: #C2A984;
+  border: 2px solid #1A1A1A;
   margin-top: -6px;
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }

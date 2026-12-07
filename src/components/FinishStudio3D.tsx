@@ -136,7 +136,7 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
 
     // Scene, horizon fog & RoomEnvironment PBR reflections
     const scene = new THREE.Scene();
-    const bgHex = 0x1c140f;
+    const bgHex = 0x151515;
     scene.background = new THREE.Color(bgHex);
     scene.fog = new THREE.FogExp2(bgHex, 0.048);
 
@@ -187,9 +187,9 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
     const floorGeo = new THREE.CircleGeometry(14, 48);
     floorGeo.rotateX(-Math.PI / 2);
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x241913,
+      color: 0x1d1d1c,
       roughness: 0.92,
-      metalness: 0.02,
+      metalness: 0.04,
     });
     const floorMesh = new THREE.Mesh(floorGeo, floorMat);
     floorMesh.position.y = -0.022;
@@ -493,8 +493,8 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
     <div
       className={
         isFullscreen
-          ? 'fixed inset-0 z-50 bg-[#1C140F] flex flex-col'
-          : 'relative w-full h-[600px] sm:h-[660px] rounded-xl overflow-hidden border border-[#2C1E16]/20 bg-[#1C140F]'
+          ? 'fixed inset-0 z-50 bg-[#151515] flex flex-col'
+          : 'relative w-full h-[600px] sm:h-[660px] rounded-xl overflow-hidden border border-[#C9C9C9]/15 bg-[#151515]'
       }
     >
       {/* Dedicated WebGL Mount Container — completely isolated from React HUD overlays */}
@@ -505,9 +505,9 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
           aria-label="Interactive 3D cabinetry finish and sheen visualizer"
         />
       ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-[#231812] text-[#F8F5F0]">
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-[#1A1A1A] text-[#ECEAE4]">
           <p className="font-serif text-2xl mb-2">Interactive 3D Preview Unavailable</p>
-          <p className="text-sm text-[#EFEAE1]/75 max-w-md">
+          <p className="text-sm text-[#B8B4AE] max-w-md">
             WebGL rendering is paused on this device. Selected specification: {activeFinish.name} in{' '}
             {activeSheen.label} ({activeSheen.degrees}) with {activeHardware.label}.
           </p>
@@ -516,14 +516,14 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
 
       {/* Minimal Top-Left Specification Header (zero occlusion of center viewport) */}
       <div className="pointer-events-none absolute top-4 left-4 right-4 z-10 flex items-start justify-between gap-4">
-        <div className="pointer-events-auto bg-[#1E140F]/90 border border-[#D4A537]/25 rounded-lg px-4 py-2.5 text-[#F8F5F0]">
-          <div className="text-xs text-[#D4A537] font-medium tracking-wide">
+        <div className="pointer-events-auto bg-[#161616]/92 border border-[#A8906C]/35 rounded-lg px-4 py-2.5 text-[#ECEAE4]">
+          <div className="text-xs text-[#C2A984] font-medium tracking-wide">
             3D Joinery &amp; Sheen Studio
           </div>
-          <div className="font-serif text-base sm:text-lg leading-snug text-[#F8F5F0] mt-0.5">
+          <div className="font-serif text-base sm:text-lg leading-snug text-[#ECEAE4] mt-0.5">
             {activeFinish.name}
           </div>
-          <div className="text-xs text-[#EFEAE1]/75 mt-0.5 flex flex-wrap items-center gap-x-2">
+          <div className="text-xs text-[#C9C9C9]/80 mt-0.5 flex flex-wrap items-center gap-x-2">
             <span>{activeSheen.label} ({activeSheen.degrees})</span>
             <span aria-hidden="true">·</span>
             <span>{activeHardware.label}</span>
@@ -534,7 +534,7 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
           <button
             type="button"
             onClick={handleResetView}
-            className="h-10 px-3 rounded-lg bg-[#1E140F]/90 hover:bg-[#2C1E16] border border-[#F8F5F0]/15 text-[#F8F5F0] text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+            className="h-10 px-3 rounded-lg bg-[#161616]/92 hover:bg-[#262523] border border-[#C9C9C9]/20 text-[#ECEAE4] text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
             title="Reset camera and joinery"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -543,7 +543,7 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
           <button
             type="button"
             onClick={() => setIsFullscreen((prev) => !prev)}
-            className="h-10 px-3 rounded-lg bg-[#1E140F]/90 hover:bg-[#2C1E16] border border-[#F8F5F0]/15 text-[#F8F5F0] text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+            className="h-10 px-3 rounded-lg bg-[#161616]/92 hover:bg-[#262523] border border-[#C9C9C9]/20 text-[#ECEAE4] text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
             title={isFullscreen ? 'Exit full screen' : 'Expand 3D studio'}
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Expand className="w-3.5 h-3.5" />}
@@ -557,29 +557,29 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
         <button
           type="button"
           onClick={() => setDockOpen((prev) => !prev)}
-          className="pointer-events-auto mb-1.5 px-3.5 py-1.5 rounded-t-lg rounded-b-md bg-[#1E140F]/95 border border-[#D4A537]/30 text-[#F8F5F0] text-xs font-medium inline-flex items-center gap-1.5 hover:bg-[#2C1E16] transition-colors whitespace-nowrap shrink-0"
+          className="pointer-events-auto mb-1.5 px-3.5 py-1.5 rounded-t-lg rounded-b-md bg-[#161616]/95 border border-[#A8906C]/40 text-[#ECEAE4] text-xs font-medium inline-flex items-center gap-1.5 hover:bg-[#262523] transition-colors whitespace-nowrap shrink-0"
         >
           {dockOpen ? (
             <>
-              <ChevronDown className="w-3.5 h-3.5 text-[#D4A537]" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#C2A984]" />
               <span>Hide Controls</span>
             </>
           ) : (
             <>
-              <ChevronUp className="w-3.5 h-3.5 text-[#D4A537]" />
+              <ChevronUp className="w-3.5 h-3.5 text-[#C2A984]" />
               <span>Show Finish Controls</span>
             </>
           )}
         </button>
 
         {dockOpen && (
-          <div className="pointer-events-auto w-full max-w-[920px] rounded-xl bg-[#1E140F]/95 border border-[#F8F5F0]/15 p-3.5 sm:p-4 text-[#F8F5F0] shadow-xl">
+          <div className="pointer-events-auto w-full max-w-[920px] rounded-xl bg-[#161616]/96 border border-[#C9C9C9]/18 p-3.5 sm:p-4 text-[#ECEAE4] shadow-xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
               {/* Finish Swatches */}
               <div className="lg:col-span-4">
-                <div className="text-[11px] text-[#EFEAE1]/70 mb-1.5 flex items-center justify-between">
+                <div className="text-[11px] text-[#C9C9C9]/75 mb-1.5 flex items-center justify-between">
                   <span>Wood &amp; Conversion Varnish</span>
-                  <span className="font-mono text-[#D4A537] truncate max-w-[140px]">{activeFinish.name}</span>
+                  <span className="font-mono text-[#C2A984] truncate max-w-[140px]">{activeFinish.name}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   {FINISH_PRESETS.map((preset) => {
@@ -593,14 +593,14 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
                         aria-label={`Select finish ${preset.name}`}
                         className={`w-8 h-8 rounded-md border transition-transform shrink-0 ${
                           selected
-                            ? 'border-[#D4A537] ring-2 ring-[#D4A537]/50 scale-105'
-                            : 'border-[#F8F5F0]/25 hover:scale-105'
+                            ? 'border-[#C2A984] ring-2 ring-[#C2A984]/50 scale-105'
+                            : 'border-[#C9C9C9]/25 hover:scale-105'
                         }`}
                         style={{ backgroundColor: preset.swatchHex }}
                       />
                     );
                   })}
-                  <div className="h-6 w-px bg-[#F8F5F0]/15 mx-0.5" />
+                  <div className="h-6 w-px bg-[#C9C9C9]/15 mx-0.5" />
                   {HARDWARE_PRESETS.map((hw) => {
                     const selected = hw.id === hardwareId;
                     return (
@@ -612,8 +612,8 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
                         aria-label={`Select hardware ${hw.label}`}
                         className={`w-6 h-6 rounded-full border transition-transform shrink-0 ${
                           selected
-                            ? 'border-[#D4A537] ring-2 ring-[#D4A537]/50 scale-110'
-                            : 'border-[#F8F5F0]/25 hover:scale-105'
+                            ? 'border-[#C2A984] ring-2 ring-[#C2A984]/50 scale-110'
+                            : 'border-[#C9C9C9]/25 hover:scale-105'
                         }`}
                         style={{ backgroundColor: hw.swatchHex }}
                       />
@@ -624,10 +624,10 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
 
               {/* Sheen Selector */}
               <div className="lg:col-span-4">
-                <div className="text-[11px] text-[#EFEAE1]/70 mb-1.5">
+                <div className="text-[11px] text-[#C9C9C9]/75 mb-1.5">
                   Topcoat Sheen ({activeSheen.degrees} Gloss Meter)
                 </div>
-                <div className="grid grid-cols-5 gap-1 bg-[#2C1E16] p-1 rounded-lg">
+                <div className="grid grid-cols-5 gap-1 bg-[#242321] p-1 rounded-lg">
                   {SHEEN_PRESETS.map((s) => {
                     const active = s.id === sheenId;
                     return (
@@ -637,8 +637,8 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
                         onClick={() => setSheenId(s.id)}
                         className={`px-1.5 py-1.5 rounded text-[11px] font-medium transition-colors whitespace-nowrap ${
                           active
-                            ? 'bg-[#B8860B] text-[#1E140F] font-semibold'
-                            : 'text-[#EFEAE1]/80 hover:text-white'
+                            ? 'bg-[#A8906C] text-[#141414] font-semibold'
+                            : 'text-[#C9C9C9] hover:text-white'
                         }`}
                       >
                         {s.degrees}
@@ -651,8 +651,8 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
               {/* Exploded Joinery & Camera Presets */}
               <div className="lg:col-span-4 flex flex-col gap-2">
                 <div className="flex items-center gap-2.5">
-                  <Layers className="w-3.5 h-3.5 text-[#D4A537] shrink-0" />
-                  <label htmlFor="exploded-joinery" className="text-[11px] text-[#EFEAE1]/80 whitespace-nowrap">
+                  <Layers className="w-3.5 h-3.5 text-[#C2A984] shrink-0" />
+                  <label htmlFor="exploded-joinery" className="text-[11px] text-[#C9C9C9] whitespace-nowrap">
                     Explode Joinery
                   </label>
                   <input
@@ -665,14 +665,14 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
                     onChange={(e) => setExploded(parseFloat(e.target.value))}
                     className="craft-slider flex-1"
                   />
-                  <span className="font-mono text-[11px] tabular-nums text-[#D4A537] w-8 text-right">
+                  <span className="font-mono text-[11px] tabular-nums text-[#C2A984] w-8 text-right">
                     {Math.round(exploded * 100)}%
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-1.5">
                   <div className="flex items-center gap-1 overflow-x-auto">
-                    <Camera className="w-3.5 h-3.5 text-[#EFEAE1]/50 shrink-0 mr-0.5" />
+                    <Camera className="w-3.5 h-3.5 text-[#C9C9C9]/50 shrink-0 mr-0.5" />
                     {(Object.keys(CAMERA_PRESETS) as CameraPresetId[]).map((id) => (
                       <button
                         key={id}
@@ -680,8 +680,8 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
                         onClick={() => handleCameraPreset(id)}
                         className={`px-2 py-1 rounded text-[11px] transition-colors whitespace-nowrap shrink-0 ${
                           cameraPreset === id
-                            ? 'bg-[#F8F5F0] text-[#2C1E16] font-semibold'
-                            : 'bg-[#2C1E16] text-[#EFEAE1]/80 hover:text-white'
+                            ? 'bg-[#ECEAE4] text-[#141414] font-semibold'
+                            : 'bg-[#242321] text-[#C9C9C9] hover:text-white'
                         }`}
                       >
                         {CAMERA_PRESETS[id].label}
@@ -693,9 +693,9 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
             </div>
 
             {/* Bottom spec line & direct estimate handoff */}
-            <div className="mt-3 pt-2.5 border-t border-[#F8F5F0]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#EFEAE1]/70">
+            <div className="mt-3 pt-2.5 border-t border-[#C9C9C9]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#A3A09A]">
               <div className="truncate">
-                <span className="text-[#D4A537]">Shop System:</span> {activeFinish.coatingNote}
+                <span className="text-[#C2A984]">Shop System:</span> {activeFinish.coatingNote}
               </div>
               {onRequestEstimateWithFinish && (
                 <button
@@ -705,7 +705,7 @@ export default function FinishStudio3D({ onRequestEstimateWithFinish }: FinishSt
                       `${activeFinish.name} (${activeSheen.label} ${activeSheen.degrees}) with ${activeHardware.label} hardware`
                     )
                   }
-                  className="text-[#D4A537] hover:text-[#F8F5F0] font-medium transition-colors whitespace-nowrap shrink-0 text-left sm:text-right"
+                  className="text-[#C2A984] hover:text-[#ECEAE4] font-medium transition-colors whitespace-nowrap shrink-0 text-left sm:text-right"
                 >
                   Use this spec in quote request →
                 </button>
