@@ -3,6 +3,7 @@ import { ArrowRight, Check, Menu, Phone, X } from 'lucide-react';
 import BeforeAfterGallery from './components/BeforeAfterGallery';
 import ClickToCallBar from './components/ClickToCallBar';
 import CrewPortal from './components/CrewPortal';
+import FinishesGalleryCarousel from './components/FinishesGalleryCarousel';
 import FinishStudio3D from './components/FinishStudio3D';
 import QuoteRequestSection, { SubmittedQuotePayload } from './components/QuoteRequestSection';
 import {
@@ -191,6 +192,13 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => scrollToSection('finishes-gallery')}
+              className="hover:text-[#C2A984] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              Finishes
+            </button>
+            <button
+              type="button"
               onClick={() => scrollToSection('gallery')}
               className="hover:text-[#C2A984] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
@@ -247,6 +255,7 @@ export default function App() {
             {[
               { id: 'services', label: 'Services' },
               { id: 'finish-studio', label: '3D Finish Studio' },
+              { id: 'finishes-gallery', label: 'Finishes Gallery' },
               { id: 'gallery', label: 'Before & After Gallery' },
               { id: 'process', label: 'Restoration Process' },
               { id: 'quote', label: 'Request a Quote' },
@@ -493,7 +502,10 @@ export default function App() {
             </div>
           </section>
 
-          {/* 4. BEFORE & AFTER TRANSFORMATION GALLERY */}
+          {/* 4. SIGNATURE FINISHES GALLERY & SELF-SPINNING CAROUSEL */}
+          <FinishesGalleryCarousel onRequestFinishQuote={handleUseStudioFinishInQuote} />
+
+          {/* 5. BEFORE & AFTER TRANSFORMATION GALLERY */}
           <BeforeAfterGallery />
 
           {/* 5. STEP-BY-STEP 4-STAGE RESTORATION PROCESS */}
@@ -627,10 +639,17 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => scrollToSection('finishes-gallery')}
+              className="hover:text-[#C2A984] transition-colors"
+            >
+              Finishes
+            </button>
+            <button
+              type="button"
               onClick={() => scrollToSection('gallery')}
               className="hover:text-[#C2A984] transition-colors"
             >
-              Gallery
+              Before &amp; After
             </button>
             <button
               type="button"

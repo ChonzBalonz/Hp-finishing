@@ -18,6 +18,26 @@ export interface ShowcaseProject {
   summary: string;
 }
 
+export type FinishFamily =
+  | 'Opaque Enamel'
+  | 'Stained & Glazed'
+  | 'Clear & Natural'
+  | 'Specialty & Gloss';
+
+export interface FinishGalleryItem {
+  id: string;
+  code: string;
+  name: string;
+  family: FinishFamily;
+  sheen: string;
+  coatingSystem: string;
+  substrate: string;
+  swatchHex: string;
+  image: string;
+  applications: string;
+  buildNotes: string;
+}
+
 export interface ServiceItem {
   number: string;
   id: string;
@@ -231,6 +251,121 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       'Mechanical 150 → 220 grit dustless Festool orbital stripping on high-wear stair nosings',
       'UV-stabilized toning coat + 3 passes commercial 2K urethane rated for heavy lobby traffic',
     ],
+  },
+];
+
+export const FINISH_GALLERY_ITEMS: FinishGalleryItem[] = [
+  {
+    id: 'dead-flat-white-oak',
+    code: 'HP-01',
+    name: 'Dead-Flat Raw White Oak',
+    family: 'Clear & Natural',
+    sheen: '10° Dead Flat',
+    coatingSystem: 'Waterborne 2K Polyurethane',
+    substrate: 'Rift-Cut White Oak',
+    swatchHex: '#C5AC8B',
+    image: '/src/assets/images/finish_matte_white_oak_1796666475553.jpg',
+    applications: 'Modern Kitchen Cabinetry · Bathroom Vanities · Architectural Wall Cladding',
+    buildNotes:
+      'Zero-ambering waterborne 2K clear preserves the pale, freshly milled tone of rift-cut white oak while sealing pores against kitchen moisture and oils.',
+  },
+  {
+    id: 'piano-gloss-ebony',
+    code: 'HP-02',
+    name: 'Hand-Rubbed Piano Gloss Ebony',
+    family: 'Specialty & Gloss',
+    sheen: '85° Mirror Gloss',
+    coatingSystem: 'Rubbed Catalyzed Polyester & Lacquer',
+    substrate: 'Closed-Pore Maple & Architectural MDF',
+    swatchHex: '#18181A',
+    image: '/src/assets/images/finish_high_gloss_ebony_1796666476816.jpg',
+    applications: 'Statement Credenzas · Penthouse Wall Paneling · Formal Dining Suites',
+    buildNotes:
+      'Multi-coat catalyzed build wet-sanded progressively from 800 through 3000 grit and machine-compounded to a deep, distortion-free reflection.',
+  },
+  {
+    id: 'cerused-bronze-ash',
+    code: 'HP-03',
+    name: 'Cerused Charcoal & Bronze Ash',
+    family: 'Specialty & Gloss',
+    sheen: '20° Matte Satin',
+    coatingSystem: 'Ebonized Stain + Metallic Cerusing + 2K Clear',
+    substrate: 'Wire-Brushed White Ash',
+    swatchHex: '#4E4335',
+    image: '/src/assets/images/finish_cerused_bronze_ash_1796666478446.jpg',
+    applications: 'Bespoke Bars · Library Built-Ins · Feature Doors & Custom Millwork',
+    buildNotes:
+      'Cathedral ash grain is gently wire-brushed open, stained obsidian charcoal, hand-rubbed with antique bronze liming paste, and locked under catalyzed satin clear.',
+  },
+  {
+    id: 'heritage-sage-enamel',
+    code: 'HP-04',
+    name: 'Heritage Sage Conversion Varnish',
+    family: 'Opaque Enamel',
+    sheen: '30° Satin',
+    coatingSystem: '2K Catalyzed Conversion Varnish',
+    substrate: 'Hard Maple & Poplar Inset Cabinetry',
+    swatchHex: '#7A8B74',
+    image: '/src/assets/images/finish_sage_shaker_enamel_1796666478313.jpg',
+    applications: 'Butler Pantries · Inset Shaker Kitchens · Mudroom Lockers',
+    buildNotes:
+      'Fine-finish HVLP atomized over high-build 2K surfacer for crisp bevel transitions, zero brush texture, and KCMA-exceeding chemical resistance.',
+  },
+  {
+    id: 'glazed-cognac-cherry',
+    code: 'HP-05',
+    name: 'Hand-Glazed Cognac Cherry',
+    family: 'Stained & Glazed',
+    sheen: '40° Semi-Gloss',
+    coatingSystem: 'NGR Dye + Hand-Wiped Umber Glaze + Lacquer',
+    substrate: 'Select American Black Cherry',
+    swatchHex: '#7E4725',
+    image: '/src/assets/images/finish_glazed_cherry_library_1796666479849.jpg',
+    applications: 'Executive Libraries · Fireplace Mantels · Coffered Ceilings & Wainscoting',
+    buildNotes:
+      'Equalized with penetrating NGR cognac dye to prevent cherry blotching, detailed by hand with antique umber glaze in molding recesses, and sealed in 40° satin-gloss.',
+  },
+  {
+    id: 'midnight-navy-fluted',
+    code: 'HP-06',
+    name: 'Midnight Navy Fluted Polyurethane',
+    family: 'Opaque Enamel',
+    sheen: '50° Semi-Gloss',
+    coatingSystem: 'Fine-Finish 2K Polyurethane',
+    substrate: 'Reeded Hard Maple & Fluted Millwork',
+    swatchHex: '#1F2B3A',
+    image: '/src/assets/images/finish_navy_lacquer_island_1796666480106.jpg',
+    applications: 'Kitchen Islands · Custom Range Hoods · Commercial Reception Desks',
+    buildNotes:
+      'Low-pressure HVLP passes coat deep reed flutes evenly without bridging or dry spray, delivering velvety color depth and scuff-resistant hardness.',
+  },
+  {
+    id: 'warm-alabaster-linen',
+    code: 'HP-07',
+    name: 'Warm Alabaster Linen Enamel',
+    family: 'Opaque Enamel',
+    sheen: '30° Satin',
+    coatingSystem: '2K Catalyzed Conversion Varnish',
+    substrate: 'Pore-Filled Red Oak & Maple Doors',
+    swatchHex: '#DFD7C8',
+    image: '/src/assets/images/after_cabinet_linen_1796657289106.jpg',
+    applications: 'Full Kitchen Refinishing · Built-In Bookcases · Custom Closets',
+    buildNotes:
+      'Two flood passes of catalyzed vinyl grain filler level open oak pores completely before pigmented shellac priming and 4.2-mil conversion varnish topcoats.',
+  },
+  {
+    id: 'rubbed-american-walnut',
+    code: 'HP-08',
+    name: 'Hand-Rubbed American Walnut',
+    family: 'Stained & Glazed',
+    sheen: '25° Rubbed Satin',
+    coatingSystem: 'NGR Walnut Dye + 0000 Rubbed Catalyzed Lacquer',
+    substrate: 'Quarter-Sawn American Black Walnut',
+    swatchHex: '#593A28',
+    image: '/src/assets/images/after_walnut_credenza_1796657287743.jpg',
+    applications: 'Mid-Century Credenzas · Heirloom Dining Tables · Architectural Paneling',
+    buildNotes:
+      'Enhances natural chatoyance and ribbon figure with transparent NGR walnut toning, finished with three fine-atomized coats hand-rubbed to a warm tactile sheen.',
   },
 ];
 
