@@ -1,0 +1,6 @@
+{
+  "name": "HP Professional Finishing",
+  "description": "Premier architectural wood finishing, residential kitchen cabinet spray refinishing, fine furniture restoration, and commercial millwork studio with interactive 3D finish inspection and internal crew job tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
