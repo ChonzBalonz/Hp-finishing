@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Check, Menu, X } from 'lucide-react';
 import BeforeAfterGallery from './components/BeforeAfterGallery';
 import CrewPortal from './components/CrewPortal';
-import FinishResearchAndPreview from './components/FinishResearchAndPreview';
 import FinishStudio3D from './components/FinishStudio3D';
 import QuoteRequestSection, { SubmittedQuotePayload } from './components/QuoteRequestSection';
 import {
@@ -436,7 +435,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* 3. INTERACTIVE 3D FINISH STUDIO + LIVE COATINGS RESEARCH & HIGH-RES PREVIEW */}
+          {/* 3. INTERACTIVE 3D FINISH STUDIO */}
           <section id="finish-studio" className="py-20 sm:py-24 border-t border-[#2C1E16]/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-2xl mb-10">
@@ -454,8 +453,6 @@ export default function App() {
               </div>
 
               <FinishStudio3D onRequestEstimateWithFinish={handleUseStudioFinishInQuote} />
-
-              <FinishResearchAndPreview />
             </div>
           </section>
 
